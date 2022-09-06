@@ -12,62 +12,62 @@ import sim.physics.SParticle;
 import sim.physics.SParticlesSystem;
 
 /**
- * L'application <b>SIMCoulomb</b> repr�sente un calculateur de force �lectrique.
- * Le calcul peut �tre r�alis� � partir de :
- * <ul> - un fichier texte o� sont pr�cis�es les propri�t�s des particules charg�es </ul>
- * <ul> - la sp�cfication d'une g�om�trie (particules ponctuelles, TRIUC, PPIUC) </ul> 
+ * L'application <b>SIMCoulomb</b> représente un calculateur de force électrique.
+ * Le calcul peut étre réalisé é partir de :
+ * <ul> - un fichier texte oé sont précisées les propriétés des particules chargées </ul>
+ * <ul> - la spécfication d'une géométrie (particules ponctuelles, TRIUC, PPIUC) </ul> 
  * 
- * @author Simon V�zina
+ * @author Simon Vézina
  * @since 2017-05-30
  * @version 2019-09-05 (Version labo v1.1.4 : La loi de Coulomb)
  */
 public class SIMCoulomb {
 
 	/**
-	 * La constante <b>FILE_NAME</b> correspond au nom du fichier en lecture utilis� pour d�finir un syst�me de particule analys� lors de la 3i�me loi de Newton.
+	 * La constante <b>FILE_NAME</b> correspond au nom du fichier en lecture utilisé pour définir un système de particule analysé lors de la 3ième loi de Newton.
 	 */
 	private static final String FILE_NAME = "systeme_particule.txt";
 
 	/**
-	 * La m�thode main.
+	 * La méthode main.
 	 * 
 	 * @param args
 	 */
 	public static void main(String[] args)
 	{
-		// Affichage r�sultat : Mise en situation - Question 1. (pr�laboratoire)
+		// Affichage résultat : Mise en situation - Question 1. (prélaboratoire)
 		miseEnSituationQ1();
 
-		// Affichage r�sultat : Mise en situation - Question 2. (pr�laboratoire)
+		// Affichage résultat : Mise en situation - Question 2. (prélaboratoire)
 		miseEnSituationQ2();
 
-		// Affichage r�sultat : Mise en situation - Question 3. et 4. (pr�laboratoire)
+		// Affichage résultat : Mise en situation - Question 3. et 4. (prélaboratoire)
 		miseEnSituationQ3Q4();
 
-		// Affichage r�sultat : Mise en situation - Question 5. (pr�laboratoire)
+		// Affichage résultat : Mise en situation - Question 5. (prélaboratoire)
 		miseEnSituationQ5();
 
-		// V�rification de la 3i�me loi de Newton avec la lecture d'un fichier contenant la description du syst�me de particules.   
+		// Vérification de la 3iéme loi de Newton avec la lecture d'un fichier contenant la description du système de particules.   
 		newtonThirdLaw(FILE_NAME);
 
 		//------------------------------------------------------------------------
-		// Effectuer la comparaison des forces �lectriques (Sph�re, TRIUC, PPIUC).
+		// Effectuer la comparaison des forces électriques (Sphére, TRIUC, PPIUC).
 		//------------------------------------------------------------------------
 		double Q = 1.0;   // en Coulomb
 		double q = 1.0;   // en Coulomb
-		double L = 2;     // en m�tre
-		double d = 0.01;  // en m�tre
-		int N = 10;       // nombre d'�l�ment discret par dimension
+		double L = 2;     // en métre
+		double d = 0.01;  // en métre
+		int N = 10;       // nombre d'élément discret par dimension
 
 		comparaisonDistribution(Q, q, L, d, N);   // VOUS DEVEZ CHANGER les valeurs pour effectuer d'autres comparaisons.  
 	}
 
 	//------------------------
-	// M�THODES UTILITAIRES //
+	// MéTHODES UTILITAIRES //
 	//------------------------
 
 	/**
-	 * M�thode r�alisant l'affichage de la mise en situation - Question 1. (pr�laboratoire)
+	 * Méthode réalisant l'affichage de la mise en situation - Question 1. (prélaboratoire)
 	 */
 	public static void miseEnSituationQ1()
 	{
@@ -81,7 +81,7 @@ public class SIMCoulomb {
 	}
 
 	/**
-	 * M�thode r�alisant l'affichage de la mise en situation - Question 2. (pr�laboratoire)
+	 * Méthode réalisant l'affichage de la mise en situation - Question 2. (prélaboratoire)
 	 */
 	public static void miseEnSituationQ2()
 	{
@@ -102,7 +102,7 @@ public class SIMCoulomb {
 	}
 
 	/**
-	 * M�thode r�alisant l'affichage de la mise en situation - Question 3. et 4. (pr�laboratoire)
+	 * Méthode réalisant l'affichage de la mise en situation - Question 3. et 4. (prélaboratoire)
 	 */
 	public static void miseEnSituationQ3Q4()
 	{
@@ -126,7 +126,7 @@ public class SIMCoulomb {
 	}
 
 	/**
-	 * M�thode r�alisant l'affichage de la mise en situation - Question 5. (pr�laboratoire)
+	 * Méthode réalisant l'affichage de la mise en situation - Question 5. (prélaboratoire)
 	 */
 	public static void miseEnSituationQ5()
 	{
@@ -153,89 +153,89 @@ public class SIMCoulomb {
 	}
 
 	/**
-	 * M�thode pour effectuer la v�rification de la 3i�me loi de Newton.
+	 * Méthode pour effectuer la vérification de la 3iéme loi de Newton.
 	 * 
-	 * @param file_name Le nom du fichier en lecture pour d�finir le syst�me de particule.
+	 * @param file_name Le nom du fichier en lecture pour définir le système de particule.
 	 */
 	public static void newtonThirdLaw(String file_name)
 	{
 		try{
 
-			// Construction d'un syst�me de particules � partir du nom d'un fichier.
+			// Construction d'un système de particules à partir du nom d'un fichier.
 			SParticlesSystem system = new SParticlesSystem(file_name);
 
-			// Calcul pour �valuer la 3i�me loi de Newton appliqu�e au syst�me de particule.
+			// Calcul pour évaluer la 3iéme loi de Newton appliquée au système de particule.
 			SVector3d sum = SVector3d.ZERO;
 
 			for(int i = 0; i < system.getNbParticles(); i++)
 				sum = sum.add(system.evaluateForce(i));
 
-			// Affichage du r�sultat.
-			System.out.println("Nombre de particules dans le syst�me est N = " + system.getNbParticles());
-			System.out.println("Liste des particules du syst�me : ");
+			// Affichage du résultat.
+			System.out.println("Nombre de particules dans le système est N = " + system.getNbParticles());
+			System.out.println("Liste des particules du système : ");
 			System.out.println(system);
-			System.out.println("La somme des forces du syst�me : F = " + sum + " N");
+			System.out.println("La somme des forces du système : F = " + sum + " N");
 			System.out.println();
 
 		}catch(SConstructorException e){
-			System.out.println("La 3i�me loi de Newton n'a pas pu �tre �valu�e, car le fichier '" + file_name + "' n'a pas �t� trouv�.");
+			System.out.println("La 3ième loi de Newton n'a pas pu étre évaluée, car le fichier '" + file_name + "' n'a pas été trouvé.");
 		}catch(SNoImplementationException e){
-			System.out.println("La 3i�me loi de Newton n'a pas pu �tre �valu�e, car une m�thode n�cessaire au calcul n'a pas �t� impl�ment�e.");
+			System.out.println("La 3ième loi de Newton n'a pas pu étre évaluée, car une méthode nécessaire au calcul n'a pas été implémentée.");
 		}
 
 	}
 
 	/**
 	 * <p>
-	 * M�thode pour faire la comparaison de la force �lectrique qu'applique diff�rents syst�mes sur une particule charg�e.
-	 * Les syst�mes en comparaison sont :
+	 * Méthode pour faire la comparaison de la force électrique qu'applique différents systèmes sur une particule chargée.
+	 * Les systèmes en comparaison sont :
 	 * <ul> - La charge ponctuelle. </ul>
-	 * <ul> - La tige infinie uniform�ment charg�e (TRIUC) avec N �l�ments discrets. </ul>
-	 * <ul> - La plaque plane infinie uniform�ment charg�e (PPIUC) avec N �l�ments discrets. </ul>
+	 * <ul> - La tige infinie uniformément chargée (TRIUC) avec N éléments discrets. </ul>
+	 * <ul> - La plaque plane infinie uniformément chargée (PPIUC) avec N éléments discrets. </ul>
 	 * </p>
 	 * 
 	 * @param Q La charge qui applique la force en coulombs (C).
-	 * @param q La charge qui subit la force �lectrique en coulombs (C).
-	 * @param L La taille de la g�om�trie en m�tres (m).
-	 * @param d La distance entre la distribution de charge et la charge qui subit la force en m�tres (m).
-	 * @param N Le nombre d'�l�ments discrets dans les g�om�tries.
+	 * @param q La charge qui subit la force électrique en coulombs (C).
+	 * @param L La taille de la géométrie en métres (m).
+	 * @param d La distance entre la distribution de charge et la charge qui subit la force en métres (m).
+	 * @param N Le nombre d'éléments discrets dans les géométries.
 	 */
 	public static void comparaisonDistribution(double Q, double q, double L, double d, int N)
 	{
 		try{
 
-			// 1er syst�me : La charge ponctuelle.
+			// 1er système : La charge ponctuelle.
 			SParticlesSystem sys1 = new SParticlesSystem();
 			sys1.add(new SParticle(Q, new SVector3d(0.0, 0.0, 0.0)));
 			sys1.add(new SParticle(q, new SVector3d(0.0, 0.0, d)));
 
-			// 2e syst�me : La TRIUC. 
+			// 2e système : La TRIUC. 
 			SParticlesSystem sys2 = SParticlesSystem.buildLineX(Q, 2.0, N);
 			sys2.add(new SParticle(q, new SVector3d(L/2.0, 0.0, d)));
 
-			// 3e syst�me : La PPIUC.
+			// 3e système : La PPIUC.
 			SParticlesSystem sys3 = SParticlesSystem.buildSquareXY(Q, 2.0, N);
 			sys3.add(new SParticle(q, new SVector3d(L/2.0, L/2.0, d)));
 
-			// Calcul des forces �lectriques des syst�mes sur une charge ponctuelle.
-			// P.S. La charque q est situ�e � la fin du syst�me (en index = N-1).
+			// Calcul des forces électriques des systèmes sur une charge ponctuelle.
+			// P.S. La charque q est située é la fin du système (en index = N-1).
 			SVector3d force_ponctuelle = sys1.evaluateForce(sys1.getNbParticles()-1);
 			SVector3d force_TRIUC = sys2.evaluateForce(sys2.getNbParticles()-1);
 			SVector3d force_PPIUC = sys3.evaluateForce(sys3.getNbParticles()-1);
 
-			// Affichage des r�sultats.
+			// Affichage des résultats.
 			System.out.println("Comparaison des distributions de charges :");
 			System.out.println("------------------------------------------");
 			System.out.println("Q = " + Q + " C , q = " + q + " C");
 			System.out.println("L = " + L + " m , N = " + N + " particules");
 			System.out.println("d = " + d + " m");
 
-			System.out.println("Force appliqu�e par une charge PONCTUELLE sur une particule : F = " + force_ponctuelle + " N");
-			System.out.println("Force appliqu�e par une TRIUC sur une particule             : F = " + force_TRIUC + " N");
-			System.out.println("Force appliqu�e par une PPIUC sur une particule             : F = " + force_PPIUC + " N");
+			System.out.println("Force appliquée par une charge PONCTUELLE sur une particule : F = " + force_ponctuelle + " N");
+			System.out.println("Force appliquée par une TRIUC sur une particule             : F = " + force_TRIUC + " N");
+			System.out.println("Force appliquée par une PPIUC sur une particule             : F = " + force_PPIUC + " N");
 
 		}catch(SNoImplementationException e){ 
-			System.out.println("La comparaison des distributions des charges n'est pas possible, car certaines m�thodes n�cessaires au calcul n'ont pas �t� impl�ment�es.");
+			System.out.println("La comparaison des distributions des charges n'est pas possible, car certaines méthodes nécessaires au calcul n'ont pas été implémentées.");
 		}
 	}
 

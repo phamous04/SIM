@@ -15,7 +15,7 @@ import sim.util.SStringUtil;
  * </p>
  * 
  * <p>
- * Les op�rations math�matiques support�es sont les suivantes : 
+ * Les opérations math�matiques support�es sont les suivantes : 
  * <ul>- L'addition.</ul>
  * <ul>- La soustraction.</ul>
  * <ul>- La multiplication par un scalaire.</ul>
@@ -205,7 +205,8 @@ public class SVector3d implements Comparable<SVector3d> {
 	 */
 	public double modulus()
 	{
-	double module = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2)); 
+	double module = Math.sqrt(Math.pow(this.getX(), 2) + Math.pow(this.getY(), 2) + Math.pow(this.getZ(), 2)); 
+		
     return module;
 	}
 	
@@ -411,7 +412,7 @@ public class SVector3d implements Comparable<SVector3d> {
   * <ul>(A x B) x C = (A . C) B - (B . C) A</ul>  
   * <p>Il est important de pr�ciser que les deux expressions
   * <ul>(A x B) x C != A x (B x C)</ul>
-  * ne sont pas �gaux. L'ordre de priorit� des op�rations doit �tre bien d�fini.</p>
+  * ne sont pas �gaux. L'ordre de priorit� des opérations doit �tre bien d�fini.</p>
   *  
   * @param A - Le 1ier vecteur dans le double produit vectoriel.
   * @param B - Le 2i�me vecteur dans le double produit vectoriel.
