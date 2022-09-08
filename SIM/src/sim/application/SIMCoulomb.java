@@ -53,13 +53,15 @@ public class SIMCoulomb {
 		//------------------------------------------------------------------------
 		// Effectuer la comparaison des forces électriques (Sphére, TRIUC, PPIUC).
 		//------------------------------------------------------------------------
-		double Q = 1.0;   // en Coulomb
-		double q = 1.0;   // en Coulomb
+		double Q = 3e-6;   // en Coulomb
+		double q = 1e-6;   // en Coulomb
 		double L = 2;     // en métre
-		double d = 0.01;  // en métre
-		int N = 10;       // nombre d'élément discret par dimension
+		double d = 0.04;  // en métre
+		int N = 1000000;       // nombre d'élément discret par dimension
 
-		comparaisonDistribution(Q, q, L, d, N);   // VOUS DEVEZ CHANGER les valeurs pour effectuer d'autres comparaisons.  
+		comparaisonDistribution(Q, q, L, d, N);   // VOUS DEVEZ CHANGER les valeurs pour effectuer d'autres comparaisons.
+		
+	
 	}
 
 	//------------------------
@@ -233,7 +235,7 @@ public class SIMCoulomb {
 			System.out.println("Force appliquée par une charge PONCTUELLE sur une particule : F = " + force_ponctuelle + " N");
 			System.out.println("Force appliquée par une TRIUC sur une particule             : F = " + force_TRIUC + " N");
 			System.out.println("Force appliquée par une PPIUC sur une particule             : F = " + force_PPIUC + " N");
-
+			
 		}catch(SNoImplementationException e){ 
 			System.out.println("La comparaison des distributions des charges n'est pas possible, car certaines méthodes nécessaires au calcul n'ont pas été implémentées.");
 		}

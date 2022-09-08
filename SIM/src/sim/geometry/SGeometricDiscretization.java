@@ -36,9 +36,9 @@ public class SGeometricDiscretization {
     // Allocation de la mémoire de la liste.
     List<SVector3d> list = new ArrayList<SVector3d>();
     
-    double dx = size/N;
-    for(int i = 0; i < N; i++) {
-    	list.
+    double dx = size/(N-1);
+    for(double i = 0; i <= size; i= i+dx) {
+    	list.add(new SVector3d(i,0,0));
     }
     
     
@@ -54,19 +54,23 @@ public class SGeometricDiscretization {
    * @throws SRuntimeException Si la taille du carré estnégatif.
    * @throws SRuntimeException Si le nombre de particules N est inférieur à 2.
    */
-  public static List<SVector3d> positiveSquareXYDiscretization(double size, int N) throws SRuntimeException
+  public static List<SVector3d> positiveSquareXYDiscretization(double size, int N)
   {
-    // Vérification des données.
-    if(size < 0)
-      throw new SRuntimeException("Erreur SGeometricDiscretization 003 : La taille d'un ligne size = " + size + " doit être positive.");
-    
-    if(N < 2)
-      throw new SRuntimeException("Erreur SGeometricDiscretization 004 : Le nombre de points N = " + N + " pour définir un c�t� du carré doit contenir un minimum de 2 points.");
-    
+   
     // Allocation de la mémoire de la liste.
     List<SVector3d> list = new ArrayList<SVector3d>();
+   
+    double dx = size/(N-1);
+    double dy = size/(N-1);
     
-    throw new SNoImplementationException("La méthode n'a pas été implémentée.");
+    for(double i = 0; i <= size; i = i + dx) {
+    	for(double j = 0; j <= size; j = j + dy) {
+    	list.add(new SVector3d(i,j,0));
+    	}
+    }
+    
+    
+   return list;
   }
   
 }// fin de la classe SGeometricDiscretization
