@@ -21,7 +21,7 @@ import sim.physics.SParticlesSystem;
  * @since 2017-05-30
  * @version 2019-09-05 (Version labo v1.1.4 : La loi de Coulomb)
  */
-public class SIMCoulomb {
+public class SIMCoulomb {	//Complété par Tin Pham, Michel Vuu, Nicolas Morales  
 
 	/**
 	 * La constante <b>FILE_NAME</b> correspond au nom du fichier en lecture utilisé pour définir un système de particule analysé lors de la 3ième loi de Newton.
